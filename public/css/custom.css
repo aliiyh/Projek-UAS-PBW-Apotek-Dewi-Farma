@@ -1,0 +1,200 @@
+/* ==========================================
+   CSS SISTEM INFORMASI APOTEK DEWI FARMA
+   File: public/css/custom.css
+   ========================================== */
+
+
+/* ==========================================
+   1. PENGATURAN WARNA UTAMA WEBSITE
+   Ubah kode warna di sini sesuai keinginan.
+   ========================================== */
+
+:root {
+    --warna-utama: #176B45; 
+    --warna-hover: #105436;
+    --warna-background: #F5F8F6;
+    --warna-card: #FFFFFF;
+    --warna-teks: #333333;
+
+    /* MENGATUR JENIS FONT WEBSITE */
+    --font-utama: Arial, sans-serif;
+
+    /* MENGATUR LEBAR SIDEBAR */
+    --sidebar-width: 250px;
+
+    /* MENGATUR LENGKUNGAN KARTU */
+    --radius-card: 12px;
+
+    /* MENGATUR BAYANGAN KARTU */
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+
+/* ==========================================
+   2. PENGATURAN DASAR WEBSITE
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--warna-background);
+    color: var(--warna-teks);
+    font-family: var(--font-utama);
+    margin: 0;
+}
+
+
+/* ==========================================
+   3. PENGATURAN SIDEBAR
+   ========================================== */
+
+.sidebar {
+    background-color: var(--warna-utama);
+    color: white;
+    width: var(--sidebar-width);
+    min-height: 100vh;
+}
+
+
+/* MENGATUR NAMA APOTEK */
+.brand {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+
+/* MENGATUR MENU SIDEBAR */
+.sidebar a {
+    transition: 0.3s;
+}
+
+
+/* MENGATUR EFEK HOVER MENU */
+.sidebar a:hover {
+    background-color: white;
+    color: var(--warna-utama);
+}
+
+
+/* ==========================================
+   4. PENGATURAN KONTEN UTAMA
+   ========================================== */
+
+.main-content {
+    padding: 25px;
+}
+
+
+/* ==========================================
+   5. PENGATURAN HEADER
+   ========================================== */
+
+.topbar {
+    background-color: var(--warna-card);
+    border-radius: var(--radius-card);
+    padding: 17px 22px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   6. PENGATURAN KARTU DASHBOARD
+   ========================================== */
+
+.stat-card {
+    background-color: var(--warna-card);
+    padding: 22px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    height: 100%;
+    transition: 0.3s;
+}
+
+
+/* MEMBERIKAN EFEK KARTU KETIKA DISENTUH */
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+
+/* MENGATUR UKURAN ICON KARTU */
+.stat-card i {
+    font-size: 28px;
+}
+
+
+/* MENGATUR JUDUL KARTU */
+.stat-card h4 {
+    font-weight: bold;
+    color: var(--warna-utama);
+}
+
+
+/* ==========================================
+   7. PENGATURAN KOTAK INFORMASI
+   ========================================== */
+
+.page-card {
+    background-color: var(--warna-card);
+    padding: 22px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+
+/* ==========================================
+   8. PENGATURAN TOMBOL
+   ========================================== */
+
+.btn-green {
+    background-color: var(--warna-utama);
+    color: white;
+    border: none;
+}
+
+
+/* MENGUBAH WARNA TOMBOL KETIKA DISENTUH */
+.btn-green:hover {
+    background-color: var(--warna-hover);
+    color: white;
+}
+
+
+/* ==========================================
+   9. PENGATURAN TABEL
+   ========================================== */
+
+.table {
+    background-color: white;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: var(--warna-utama);
+    color: white;
+}
+
+
+/* ==========================================
+   10. PENGATURAN RESPONSIVE UNTUK HP
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 12px;
+    }
+
+}

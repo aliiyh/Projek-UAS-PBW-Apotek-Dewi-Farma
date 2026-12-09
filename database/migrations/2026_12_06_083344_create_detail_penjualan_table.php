@@ -6,20 +6,38 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('detail_penjualan', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_detail_penjualan');
+
+            $table->unsignedBigInteger('id_penjualan');
+            $table->unsignedBigInteger('id_produk');
+            $table->unsignedBigInteger('id_batch_produk')->nullable();
+
+            $table->integer('jumlah');
+            $table->decimal('harga_jual', 12, 2);
+            $table->decimal('subtotal', 12, 2);
+
             $table->timestamps();
+
+            $table->foreign('id_penjualan')
+                  ->references('id_penjualan')
+                  ->on('penjualan')
+                  ->restrictOnDelete();
+
+            $table->foreign('id_produk')
+                  ->references('id_produk')
+                  ->on('produk')
+                  ->restrictOnDelete();
+
+            $table->foreign('id_batch_produk')
+                  ->references('id_batch_produk')
+                  ->on('batch_produk')
+                  ->nullOnDelete();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('detail_penjualan');
