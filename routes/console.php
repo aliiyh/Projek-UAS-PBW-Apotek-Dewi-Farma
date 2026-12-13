@@ -5,12 +5,13 @@ use Illuminate\Support\Facades\Artisan;
 
 /*
 |--------------------------------------------------------------------------
-| Console Routes
+| Rute Konsol
 |--------------------------------------------------------------------------
 |
-| This file is where you may define all of your Closure based console
-| commands. Each Closure is bound to a command instance allowing a
-| simple approach to interacting with each command's IO methods.
+| Berkas ini merupakan tempat Anda dapat mendefinisikan semua perintah konsol
+| berbasis Closure. Setiap Closure dikaitkan dengan sebuah instans perintah,
+| yang memungkinkan pendekatan sederhana untuk berinteraksi dengan metode
+| input/output (IO) dari masing-masing perintah tersebut.
 |
 */
 

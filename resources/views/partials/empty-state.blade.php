@@ -1,0 +1,1 @@
+<tr><td colspan="{{ $colspan ?? 6 }}" class="text-center py-5 text-muted"><i class="bi bi-inbox fs-2 d-block mb-2"></i>{{ $message ?? 'Belum ada data untuk ditampilkan.' }}</td></tr>

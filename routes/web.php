@@ -1,82 +1,72 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BarangRusakController;
+use App\Http\Controllers\BatchProdukController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\KedaluwarsaController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\PenjualanController;
+use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\RiwayatStokController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
 
-// ==========================================
-// HALAMAN UTAMA DASHBOARD
-// ==========================================
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+});
 
-Route::get('/', function () {
-    return view('dashboard');
-})->name('dashboard');
+Route::middleware('auth')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Admin dan Owner dapat melihat, menambah, serta mengubah data produk.
+    Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
+    Route::get('/produk/create', [ProdukController::class, 'create'])->name('produk.create');
+    Route::post('/produk', [ProdukController::class, 'store'])->name('produk.store');
+    // Saran kode produk dan pengecekan kode duplikat.
+    Route::get('/produk/saran-kode', [ProdukController::class, 'suggestCode'])->name('produk.kode.saran');
+    Route::get('/produk/cek-kode', [ProdukController::class, 'checkCode'])->name('produk.kode.cek');
+    Route::get('/produk/{produk}', [ProdukController::class, 'show'])->name('produk.show');
+    Route::get('/produk/{produk}/edit', [ProdukController::class, 'edit'])->name('produk.edit');
+    Route::put('/produk/{produk}', [ProdukController::class, 'update'])->name('produk.update');
+    Route::delete('/produk/{produk}', [ProdukController::class, 'destroy'])->middleware('role:owner')->name('produk.destroy');
 
-// ==========================================
-// ROUTE MENU PRODUK
-// ==========================================
+    // Pengelolaan kategori: penghapusan hanya untuk Owner.
+    Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
+    Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
+    Route::get('/kategori/{kategori}/edit', [KategoriController::class, 'edit'])->name('kategori.edit');
+    Route::put('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
+    Route::delete('/kategori/{kategori}', [KategoriController::class, 'destroy'])->middleware('role:owner')->name('kategori.destroy');
 
-Route::get('/produk', function () {
-    return 'Halaman Data Produk';
-})->name('produk.index');
+    // Batch dan stok masuk.
+    Route::get('/batch', [BatchProdukController::class, 'index'])->name('batch.index');
+    Route::get('/stok-masuk/create', [BatchProdukController::class, 'create'])->name('batch.create');
+    Route::post('/stok-masuk', [BatchProdukController::class, 'store'])->name('stok-masuk.store');
+    Route::post('/batch/{batch}/koreksi-stok', [BatchProdukController::class, 'koreksiStok'])->name('batch.koreksi');
 
+    // Barang rusak dan pemantauan kedaluwarsa.
+    Route::get('/barang-rusak', [BarangRusakController::class, 'index'])->name('barang-rusak.index');
+    Route::get('/barang-rusak/create', [BarangRusakController::class, 'create'])->name('barang-rusak.create');
+    Route::post('/barang-rusak', [BarangRusakController::class, 'store'])->name('barang-rusak.store');
+    Route::get('/kedaluwarsa', [KedaluwarsaController::class, 'index'])->name('kedaluwarsa.index');
 
-// ==========================================
-// ROUTE MENU KATEGORI
-// ==========================================
+    // Admin dan Owner boleh mencatat serta melihat transaksi operasional.
+    Route::get('/penjualan', [PenjualanController::class, 'index'])->name('penjualan.index');
+    Route::get('/penjualan/create', [PenjualanController::class, 'create'])->name('penjualan.create');
+    Route::post('/penjualan', [PenjualanController::class, 'store'])->name('penjualan.store');
+    Route::get('/penjualan/{penjualan}', [PenjualanController::class, 'show'])->name('penjualan.show');
 
-Route::get('/kategori', function () {
-    return 'Halaman Kategori Produk';
-})->name('kategori.index');
+    Route::get('/riwayat-stok', [RiwayatStokController::class, 'index'])->name('riwayat.index');
 
+    // Informasi pendapatan dan laporan penjualan hanya dapat dibuka Owner.
+    Route::get('/laporan', [LaporanController::class, 'index'])->middleware('role:owner')->name('laporan.index');
 
-// ==========================================
-// ROUTE MENU PENJUALAN
-// ==========================================
+    // Manajemen akun hanya untuk Owner.
+    Route::middleware('role:owner')->group(function () {
+        Route::resource('pengguna', UserController::class)->except(['show']);
+    });
 
-Route::get('/penjualan', function () {
-    return 'Halaman Penjualan';
-})->name('penjualan.index');
-
-
-// ==========================================
-// ROUTE MENU BATCH PRODUK
-// ==========================================
-
-Route::get('/batch', function () {
-    return 'Halaman Batch Produk';
-})->name('batch.index');
-
-
-// ==========================================
-// ROUTE MENU RIWAYAT STOK
-// ==========================================
-
-Route::get('/riwayat-stok', function () {
-    return 'Halaman Riwayat Stok';
-})->name('riwayat.index');
-
-
-// ==========================================
-// ROUTE MENU LAPORAN
-// ==========================================
-
-Route::get('/laporan', function () {
-    return 'Halaman Laporan';
-})->name('laporan.index');
-
-
-// ==========================================
-// ROUTE LOGOUT
-// ==========================================
-
-Route::post('/logout', function () {
-
-    Auth::logout();
-
-    request()->session()->invalidate();
-    request()->session()->regenerateToken();
-
-    return redirect('/');
-
-})->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});

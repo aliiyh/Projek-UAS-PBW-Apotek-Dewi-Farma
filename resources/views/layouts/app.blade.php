@@ -132,53 +132,50 @@
         </div>
 
         {{-- MENU DASHBOARD --}}
-        <a href="{{ route('dashboard') }}"
-           class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-            <i class="bi bi-speedometer2"></i>
-            <span> Dashboard</span>
+        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <i class="bi bi-speedometer2"></i><span> Dashboard</span>
         </a>
 
-        {{-- MENU DATA PRODUK --}}
-        <a href="{{ route('produk.index') }}"
-           class="{{ request()->routeIs('produk.*') ? 'active' : '' }}">
-            <i class="bi bi-box-seam"></i>
-            <span> Data Produk</span>
+        <a href="{{ route('produk.index') }}" class="{{ request()->routeIs('produk.*') ? 'active' : '' }}">
+            <i class="bi bi-box-seam"></i><span> Data Produk</span>
         </a>
 
-        {{-- MENU KATEGORI --}}
-        <a href="{{ route('kategori.index') }}"
-           class="{{ request()->routeIs('kategori.*') ? 'active' : '' }}">
-            <i class="bi bi-tags"></i>
-            <span> Kategori</span>
+        <a href="{{ route('kategori.index') }}" class="{{ request()->routeIs('kategori.*') ? 'active' : '' }}">
+            <i class="bi bi-tags"></i><span> Kategori</span>
         </a>
 
-        {{-- MENU BATCH PRODUK --}}
-        <a href="{{ route('batch.index') }}"
-           class="{{ request()->routeIs('batch.*') ? 'active' : '' }}">
-            <i class="bi bi-boxes"></i>
-            <span> Batch Produk</span>
+        <a href="{{ route('batch.index') }}" class="{{ request()->routeIs('batch.*') ? 'active' : '' }}">
+            <i class="bi bi-boxes"></i><span> Batch Produk</span>
         </a>
 
-        {{-- MENU PENJUALAN --}}
-        <a href="{{ route('penjualan.index') }}"
-           class="{{ request()->routeIs('penjualan.*') ? 'active' : '' }}">
-            <i class="bi bi-cart"></i>
-            <span> Penjualan</span>
+        <a href="{{ route('batch.create') }}" class="{{ request()->routeIs('stok-masuk.*') || request()->routeIs('batch.create') ? 'active' : '' }}">
+            <i class="bi bi-box-arrow-in-down"></i><span> Stok Masuk</span>
         </a>
 
-        {{-- MENU RIWAYAT STOK --}}
-        <a href="{{ route('riwayat.index') }}"
-           class="{{ request()->routeIs('riwayat.*') ? 'active' : '' }}">
-            <i class="bi bi-clock-history"></i>
-            <span> Riwayat Stok</span>
+        <a href="{{ route('barang-rusak.index') }}" class="{{ request()->routeIs('barang-rusak.*') ? 'active' : '' }}">
+            <i class="bi bi-exclamation-triangle"></i><span> Barang Rusak</span>
         </a>
 
-        {{-- MENU LAPORAN --}}
-        <a href="{{ route('laporan.index') }}"
-           class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}">
-            <i class="bi bi-file-earmark-bar-graph"></i>
-            <span> Laporan</span>
+        <a href="{{ route('kedaluwarsa.index') }}" class="{{ request()->routeIs('kedaluwarsa.*') ? 'active' : '' }}">
+            <i class="bi bi-calendar-x"></i><span> Kedaluwarsa</span>
         </a>
+
+        <a href="{{ route('penjualan.index') }}" class="{{ request()->routeIs('penjualan.*') ? 'active' : '' }}">
+            <i class="bi bi-cart"></i><span> Penjualan</span>
+        </a>
+
+        <a href="{{ route('riwayat.index') }}" class="{{ request()->routeIs('riwayat.*') ? 'active' : '' }}">
+            <i class="bi bi-clock-history"></i><span> Riwayat Stok</span>
+        </a>
+
+        @if(strtolower(auth()->user()->role ?? '') === 'owner')
+            <a href="{{ route('laporan.index') }}" class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}">
+                <i class="bi bi-file-earmark-bar-graph"></i><span> Laporan Penjualan</span>
+            </a>
+            <a href="{{ route('pengguna.index') }}" class="{{ request()->routeIs('pengguna.*') ? 'active' : '' }}">
+                <i class="bi bi-people"></i><span> Manajemen Pengguna</span>
+            </a>
+        @endif
 
     </div>
 
@@ -207,12 +204,13 @@
                     <i class="bi bi-person-circle"></i>
 
                     {{-- MENAMPILKAN USERNAME YANG LOGIN --}}
-                    {{ auth()->user()->username ?? 'Pengguna' }}
+                    {{ auth()->user()->username ?? 'Pengguna' }} <small class="text-muted">({{ ucfirst(strtolower(auth()->user()->role ?? '')) === 'Karyawan' ? 'Admin' : ucfirst(auth()->user()->role ?? '') }})</small>
                 </span>
 
                 {{-- MENAMBAHKAN TOMBOL LOGOUT --}}
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
+                <form action="{{ route('logout') }}" method="POST"
+                onsubmit="return confirm('Apakah kamu yakin ingin keluar dari sistem Apotek Dewi Farma?')">
+                @csrf
 
                     <button type="submit" class="btn btn-outline-danger">
                         <i class="bi bi-box-arrow-right"></i>
