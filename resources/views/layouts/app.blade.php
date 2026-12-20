@@ -168,15 +168,26 @@
             <i class="bi bi-clock-history"></i><span> Riwayat Stok</span>
         </a>
 
+       
         @if(strtolower(auth()->user()->role ?? '') === 'owner')
+
+            {{-- MENU LAPORAN PENJUALAN --}}
             <a href="{{ route('laporan.index') }}" class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}">
                 <i class="bi bi-file-earmark-bar-graph"></i><span> Laporan Penjualan</span>
             </a>
+
+            {{-- MENU MANAJEMEN PENGGUNA --}}
             <a href="{{ route('pengguna.index') }}" class="{{ request()->routeIs('pengguna.*') ? 'active' : '' }}">
                 <i class="bi bi-people"></i><span> Manajemen Pengguna</span>
             </a>
-        @endif
 
+            {{-- MENU PENGATURAN ARSIP --}}
+            <a href="{{ route('pengaturan-arsip.index') }}" class="{{ request()->routeIs('pengaturan-arsip.*') ? 'active' : '' }}">
+                <i class="bi bi-archive"></i><span> Pengaturan Arsip</span>
+            </a>
+
+        @endif
+        
     </div>
 
 

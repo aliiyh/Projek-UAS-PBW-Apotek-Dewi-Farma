@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Penjualan')
@@ -13,6 +12,23 @@
 ])
 
 <div class="page-card">
+
+    {{-- INFORMASI PERIODE AKTIF DAN TOMBOL ARSIP --}}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <div class="text-muted">
+            <i class="bi bi-info-circle me-1"></i>
+            Menampilkan transaksi dalam periode aktif
+            <strong>{{ $periode ?? 3 }} bulan terakhir.</strong>
+        </div>
+
+        <a href="{{ route('penjualan.arsip') }}"
+        class="btn btn-outline-secondary">
+            <i class="bi bi-archive me-1"></i>
+            Arsip Penjualan
+        </a>
+
+    </div>
 
     {{-- Filter transaksi --}}
     <form method="GET" action="{{ route('penjualan.index') }}" class="row g-2 mb-4">

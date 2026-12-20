@@ -29,7 +29,7 @@ class ProdukController extends Controller
         return view('produk.create', compact('kategori'));
     }
 
-    /** Menghasilkan kode berikutnya berdasarkan awalan, misalnya OB -> OB126. */
+    /** Menghasilkan kode berikutnya berdasarkan awalan, misalnya OB -> OB0001. */
     public function suggestCode(Request $request)
     {
         $validated = $request->validate([

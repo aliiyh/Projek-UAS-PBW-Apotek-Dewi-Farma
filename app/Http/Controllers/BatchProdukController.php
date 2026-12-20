@@ -51,10 +51,15 @@ class BatchProdukController extends Controller
             ]);
             $produk->increment('stok', $data['jumlah']);
             RiwayatStok::create([
-                'id_produk' => $produk->id_produk, 'id_batch_produk' => $batch->id_batch_produk,
-                'id_user' => auth()->id(), 'tanggal' => now(), 'jenis_transaksi' => 'barang_masuk',
-                'jumlah_masuk' => $data['jumlah'], 'jumlah_keluar' => 0,
-                'stok_sebelum' => $sebelum, 'stok_sesudah' => $sebelum + $data['jumlah'],
+                'id_produk' => $produk->id_produk,
+                'id_batch_produk' => $batch->id_batch_produk,
+                'id_user' => auth()->id(),
+                'tanggal' => $data['tanggal_masuk'],
+                'jenis_transaksi' => 'barang_masuk',
+                'jumlah_masuk' => $data['jumlah'],
+                'jumlah_keluar' => 0,
+                'stok_sebelum' => $sebelum,
+                'stok_sesudah' => $sebelum + $data['jumlah'],
                 'keterangan' => $data['keterangan'] ?? 'Penerimaan stok baru',
             ]);
         });

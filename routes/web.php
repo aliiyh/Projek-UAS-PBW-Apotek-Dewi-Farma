@@ -11,6 +11,7 @@ use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\RiwayatStokController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\PengaturanArsipController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -51,22 +52,49 @@ Route::middleware('auth')->group(function () {
     Route::get('/barang-rusak/create', [BarangRusakController::class, 'create'])->name('barang-rusak.create');
     Route::post('/barang-rusak', [BarangRusakController::class, 'store'])->name('barang-rusak.store');
     Route::get('/kedaluwarsa', [KedaluwarsaController::class, 'index'])->name('kedaluwarsa.index');
-
+    
     // Admin dan Owner boleh mencatat serta melihat transaksi operasional.
     Route::get('/penjualan', [PenjualanController::class, 'index'])->name('penjualan.index');
     Route::get('/penjualan/create', [PenjualanController::class, 'create'])->name('penjualan.create');
     Route::post('/penjualan', [PenjualanController::class, 'store'])->name('penjualan.store');
-    Route::get('/penjualan/{penjualan}', [PenjualanController::class, 'show'])->name('penjualan.show');
 
-    Route::get('/riwayat-stok', [RiwayatStokController::class, 'index'])->name('riwayat.index');
+    // Menampilkan arsip transaksi penjualan.
+    Route::get('/penjualan/arsip', [PenjualanController::class, 'arsip'])
+        ->name('penjualan.arsip');
+
+    // Menampilkan detail transaksi penjualan.
+    Route::get('/penjualan/{penjualan}', [PenjualanController::class, 'show'])
+        ->name('penjualan.show');
+        // Menampilkan riwayat stok dalam periode aktif.
+    Route::get('/riwayat-stok', [RiwayatStokController::class, 'index'])
+    ->name('riwayat.index');
+
+    // Menampilkan arsip riwayat stok.
+    Route::get('/riwayat-stok/arsip', [RiwayatStokController::class, 'arsip'])
+    ->name('riwayat.arsip');
+
+    // Export laporan penjualan hanya untuk Owner.
+    Route::get('/laporan/export', [LaporanController::class, 'export'])
+    ->middleware('role:owner')
+    ->name('laporan.export');
 
     // Informasi pendapatan dan laporan penjualan hanya dapat dibuka Owner.
     Route::get('/laporan', [LaporanController::class, 'index'])->middleware('role:owner')->name('laporan.index');
 
-    // Manajemen akun hanya untuk Owner.
+
+    // Pengaturan khusus Owner.
     Route::middleware('role:owner')->group(function () {
-        Route::resource('pengguna', UserController::class)->except(['show']);
-    });
+
+    // Pengaturan periode pengarsipan otomatis.
+    Route::get('/pengaturan-arsip', [PengaturanArsipController::class, 'index'])
+        ->name('pengaturan-arsip.index');
+
+    Route::put('/pengaturan-arsip', [PengaturanArsipController::class, 'update'])
+        ->name('pengaturan-arsip.update');
+
+    // Manajemen akun pengguna.
+    Route::resource('pengguna', UserController::class)->except(['show']);
+});
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
