@@ -147,7 +147,7 @@
         class="btn btn-success btn-sm"
     >
         <i class="bi bi-file-earmark-excel me-1"></i>
-        Export Excel (CSV)
+        Export Excel
     </a>
 
     {{-- Tombol Cetak Laporan --}}

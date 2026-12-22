@@ -240,6 +240,27 @@
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        @if (session('error'))
+            Swal.fire({
+                icon: 'warning',
+                title: 'Produk Tidak Dapat Dihapus',
+                text: @json(session('error')),
+                confirmButtonText: 'Mengerti',
+                confirmButtonColor: '#3085d6'
+            });
+        @elseif (session('success'))
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: @json(session('success')),
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#198754'
+            });
+        @endif
+    </script>
 
     {{-- MENGHUBUNGKAN JAVASCRIPT BOOTSTRAP --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
