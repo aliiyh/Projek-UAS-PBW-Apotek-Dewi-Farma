@@ -12,6 +12,7 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\RiwayatStokController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PengaturanArsipController;
+use App\Http\Controllers\PemasokController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -46,6 +47,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/stok-masuk/create', [BatchProdukController::class, 'create'])->name('batch.create');
     Route::post('/stok-masuk', [BatchProdukController::class, 'store'])->name('stok-masuk.store');
     Route::post('/batch/{batch}/koreksi-stok', [BatchProdukController::class, 'koreksiStok'])->name('batch.koreksi');
+
+    Route::post('/pemasok', [PemasokController::class, 'store'])
+    ->name('pemasok.store');
 
     // Barang rusak dan pemantauan kedaluwarsa.
     Route::get('/barang-rusak', [BarangRusakController::class, 'index'])->name('barang-rusak.index');

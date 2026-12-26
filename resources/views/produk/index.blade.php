@@ -105,10 +105,14 @@
                             {{ $item->stok }}
                         </td>
 
-                        <td>
-                            @if($item->stok < 10)
+                       <td>
+                            @if($item->stok == 0)
+                                <span class="badge bg-danger">
+                                    Stok Kosong
+                                </span>
+                            @elseif($item->stok < 10)
                                 <span class="badge bg-warning text-dark">
-                                    Stok menipis
+                                    Stok Menipis
                                 </span>
                             @else
                                 <span class="badge bg-success">

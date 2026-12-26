@@ -11,7 +11,7 @@ class ProdukController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Produk::with('kategori')->orderBy('nama_produk');
+        $query = Produk::with('kategori')->orderByDesc('updated_at');
         if ($request->filled('q')) {
             $query->where(fn ($q) => $q->where('nama_produk', 'like', '%'.$request->q.'%')
                 ->orWhere('kode_produk', 'like', '%'.$request->q.'%'));

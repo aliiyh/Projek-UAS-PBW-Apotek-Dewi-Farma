@@ -63,7 +63,7 @@ class PenjualanController extends Controller
 
         $penjualan = $this->queryPenjualan($request)
             ->whereDate('tanggal_transaksi', '>=', $pengaturan['batasTanggal'])
-            ->paginate(12)
+            ->paginate(10)
             ->withQueryString();
 
         $periode = $pengaturan['periode'];
@@ -78,7 +78,7 @@ class PenjualanController extends Controller
 
         $penjualan = $this->queryPenjualan($request)
             ->whereDate('tanggal_transaksi', '<', $pengaturan['batasTanggal'])
-            ->paginate(12)
+            ->paginate(15)
             ->withQueryString();
 
         $periode = $pengaturan['periode'];

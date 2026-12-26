@@ -38,7 +38,7 @@
                         id="id_produk"
                         value="{{ old('id_produk') }}"
                     >
-
+                    
                     <div
                         id="hasil-produk"
                         class="list-group position-absolute w-100 shadow-sm"
@@ -78,13 +78,63 @@
 
             {{-- TANGGAL KEDALUWARSA --}}
             <div class="col-md-6">
-                <label class="form-label">Tanggal Kedaluwarsa</label>
+                <label class="form-label">
+                    Tanggal Kedaluwarsa
+                </label>
                 <input
                     type="date"
                     name="tanggal_exp"
-                    class="form-control"
+                    class="form-control @error('tanggal_exp') is-invalid @enderror"
                     value="{{ old('tanggal_exp') }}"
+                    required
                 >
+                @error('tanggal_exp')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+
+            {{-- PEMASOK --}}
+            <div class="col-md-6">
+                <label class="form-label" for="id_pemasok">
+                    Pemasok
+                </label>
+
+                <div class="input-group">
+                    <select
+                        name="id_pemasok"
+                        id="id_pemasok"
+                        class="form-select @error('id_pemasok') is-invalid @enderror"
+                        required
+                    >
+                        <option value="">Pilih pemasok</option>
+
+                        @foreach($pemasok as $item)
+                            <option
+                                value="{{ $item->id_pemasok }}"
+                                @selected(
+                                    old('id_pemasok', request('pemasok_id')) == $item->id_pemasok
+                                )
+                            >
+                                {{ $item->nama_pemasok }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-success"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalPemasok"
+                    >
+                        <i class="bi bi-plus-lg"></i>
+                        Tambah Pemasok
+                    </button>
+                </div>
+
+                @error('id_pemasok')
+                    <div class="text-danger small mt-1">{{ $message }}</div>
+                @enderror
             </div>
 
             {{-- KETERANGAN --}}
@@ -111,6 +161,59 @@
         </div>
     </form>
 </div>
+
+    {{-- MODAL TAMBAH PEMASOK --}}
+    <div class="modal fade" id="modalPemasok" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <form method="POST" action="{{ route('pemasok.store') }}">
+                    @csrf
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Tambah Pemasok</h5>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                        ></button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Nama Pemasok</label>
+                            <input
+                                type="text"
+                                name="nama_pemasok"
+                                class="form-control"
+                                maxlength="150"
+                                placeholder="Masukkan nama pemasok"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-light border"
+                            data-bs-dismiss="modal"
+                        >
+                            Batal
+                        </button>
+
+                        <button type="submit" class="btn btn-green">
+                            Simpan Pemasok
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
 
 @endsection
 

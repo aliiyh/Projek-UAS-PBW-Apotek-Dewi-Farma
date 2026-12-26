@@ -66,7 +66,7 @@
 
         <table class="table table-hover align-middle">
 
-            <thead>
+          <thead>
                 <tr>
                     <th>No.</th>
                     <th>Produk</th>
@@ -74,6 +74,7 @@
                     <th>Stok Tersedia</th>
                     <th>Tanggal Masuk</th>
                     <th>Kedaluwarsa</th>
+                    <th>Pemasok</th>
                     <th>Keterangan</th>
                 </tr>
             </thead>
@@ -114,6 +115,10 @@
 
                         <td>
                             {{ optional($item->tanggal_exp)->format('d/m/Y') ?? 'Tidak dicantumkan' }}
+                        </td>
+
+                        <td>
+                            {{ $item->pemasok->nama_pemasok ?? '-' }}
                         </td>
 
                         <td>

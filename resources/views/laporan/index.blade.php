@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Laporan Penjualan')
@@ -15,10 +16,7 @@
     <form method="GET" action="{{ route('laporan.index') }}" class="row g-3 align-items-end">
 
         <div class="col-md-4">
-            <label for="dari" class="form-label">
-                Dari Tanggal
-            </label>
-
+            <label for="dari" class="form-label">Dari Tanggal</label>
             <input
                 type="date"
                 id="dari"
@@ -29,10 +27,7 @@
         </div>
 
         <div class="col-md-4">
-            <label for="sampai" class="form-label">
-                Sampai Tanggal
-            </label>
-
+            <label for="sampai" class="form-label">Sampai Tanggal</label>
             <input
                 type="date"
                 id="sampai"
@@ -139,28 +134,28 @@
             </small>
         </div>
 
-       <div class="d-flex flex-wrap gap-2">
+        <div class="d-flex flex-wrap gap-2">
 
-    {{-- Tombol Export CSV --}}
-    <a
-        href="{{ route('laporan.export', request()->query()) }}"
-        class="btn btn-success btn-sm"
-    >
-        <i class="bi bi-file-earmark-excel me-1"></i>
-        Export Excel
-    </a>
+            {{-- Tombol Export CSV --}}
+            <a
+                href="{{ route('laporan.export', request()->query()) }}"
+                class="btn btn-success btn-sm"
+            >
+                <i class="bi bi-file-earmark-excel me-1"></i>
+                Export Excel
+            </a>
 
-    {{-- Tombol Cetak Laporan --}}
-    <button
-    type="button"
-    onclick="printLaporan()"
-    class="btn btn-outline-success btn-sm"
->
-    <i class="bi bi-printer me-1"></i>
-    Cetak Laporan
-    </button>
+            {{-- Tombol Cetak Laporan --}}
+            <button
+                type="button"
+                onclick="printLaporan()"
+                class="btn btn-outline-success btn-sm"
+            >
+                <i class="bi bi-printer me-1"></i>
+                Cetak Laporan
+            </button>
 
-</div>
+        </div>
 
     </div>
 
@@ -233,6 +228,7 @@
 {{-- Tampilan khusus saat laporan dicetak --}}
 <div id="print-area">
 
+    {{-- Judul laporan --}}
     <div class="print-header">
         <h2>APOTEK DEWI FARMA</h2>
         <h3>LAPORAN PENJUALAN</h3>
@@ -243,6 +239,15 @@
             -
             {{ \Carbon\Carbon::parse($sampai)->format('d/m/Y') }}
         </p>
+    </div>
+
+    {{-- Identitas pencetak di kiri atas --}}
+    <div class="print-info">
+        Dicetak oleh:
+        <strong>{{ auth()->user()->username ?? '-' }}</strong>
+        <br>
+        Dicetak pada:
+        <strong>{{ now()->format('d/m/Y H:i') }} WIB</strong>
     </div>
 
     {{-- Tabel rincian seluruh transaksi --}}
@@ -260,6 +265,7 @@
 
         <tbody>
             @forelse($semuaLaporan as $item)
+
                 <tr>
                     <td>{{ $loop->iteration }}</td>
 
@@ -283,127 +289,175 @@
                         Rp {{ number_format($item->total_pembayaran ?? 0, 0, ',', '.') }}
                     </td>
                 </tr>
+
             @empty
+
                 <tr>
                     <td colspan="6" class="text-center">
                         Belum ada transaksi pada periode ini.
                     </td>
                 </tr>
+
             @endforelse
         </tbody>
     </table>
 
+    {{-- Tanda tangan pemilik --}}
+    <div class="print-footer">
+
+        <div class="print-signature">
+
+            <p>
+                {{ now()->translatedFormat('d F Y') }}
+            </p>
+
+            <p class="signature-title">
+                Pemilik Apotek Dewi Farma
+            </p>
+
+            <div class="signature-space"></div>
+
+            <p class="signature-name">
+                ______________________
+            </p>
+
+        </div>
+
+    </div>
+
 </div>
 
-{{-- Pengaturan tampilan cetak --}}
+
+{{-- Pengaturan tampilan cetak pada halaman utama --}}
 <style>
-    /* Area cetak disembunyikan pada halaman website */
     #print-area {
         display: none;
     }
 
-    
-@media print {
+    @media print {
 
-    @page {
-        size: A4 landscape;
+        @page {
+        size: A4 portrait;
         margin: 12mm;
-    }
+     }
 
-    /* Mengatur ulang ukuran halaman cetak */
-    html,
-    body {
-        height: 0 !important;
-        min-height: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: visible !important;
-    }
+        body * {
+            visibility: hidden !important;
+        }
 
-    /* Menyembunyikan tampilan website */
-    body * {
-        visibility: hidden !important;
-    }
+        #print-area,
+        #print-area * {
+            visibility: visible !important;
+        }
 
-    /* Menampilkan area laporan saja */
-    #print-area,
-    #print-area * {
-        visibility: visible !important;
-    }
+        #print-area {
+            display: block !important;
+            position: absolute !important;
+            top: 0;
+            left: 0;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            color: #000;
+            background: #fff;
+            font-family: Arial, sans-serif;
+        }
 
-    /* Menghilangkan ruang layout website */
-    #print-area {
-        display: block !important;
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        color: #000 !important;
-        background: #fff !important;
-        font-family: Arial, sans-serif;
-    }
+        .print-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
 
-    /* Judul laporan */
-    .print-header {
-        text-align: center;
-        margin-bottom: 20px;
-    }
+        .print-header h2 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
 
-    .print-header h2 {
-        font-size: 18px;
-        font-weight: bold;
-        margin-bottom: 5px;
-    }
+        .print-header h3 {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
 
-    .print-header h3 {
-        font-size: 15px;
-        font-weight: bold;
-        margin-bottom: 8px;
-    }
+        .print-header p {
+            font-size: 12px;
+            margin-bottom: 0;
+        }
 
-    .print-header p {
-        font-size: 12px;
-        margin-bottom: 0;
-    }
+        .print-info {
+            text-align: left;
+            font-size: 10px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
 
-    /* Tabel transaksi */
-    .print-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 11px;
-    }
+        .print-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
 
-    .print-table th,
-    .print-table td {
-        border: 1px solid #333;
-        padding: 7px;
-        text-align: left;
-    }
+        .print-table th,
+        .print-table td {
+            border: 1px solid #333;
+            padding: 7px;
+            text-align: left;
+        }
 
-    .print-table th {
-        background: #e8e8e8 !important;
-        font-weight: bold;
-        text-align: center;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
+        .print-table th {
+            background: #e8e8e8 !important;
+            font-weight: bold;
+            text-align: center;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
 
-    .print-table td:first-child {
-        text-align: center;
-    }
+        .print-table td:first-child {
+            text-align: center;
+        }
 
-    .print-table tr {
-        page-break-inside: avoid;
-        break-inside: avoid;
+        .print-table tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .print-footer {
+            width: 100%;
+            margin-top: 35px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .print-signature {
+            width: 250px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .print-signature p {
+            margin-bottom: 5px;
+        }
+
+        .signature-title {
+            margin-top: 15px;
+        }
+
+        .signature-space {
+            height: 100px;
+        }
+
+        .signature-name {
+            font-weight: bold;
+        }
     }
-}
 </style>
 
 
+{{-- Fungsi cetak laporan --}}
 <script>
     function printLaporan() {
+
         // Mengambil isi khusus laporan.
         const areaLaporan = document.getElementById('print-area');
 
@@ -422,6 +476,7 @@
 
         // Menyiapkan dokumen cetak mandiri.
         jendelaCetak.document.open();
+
         jendelaCetak.document.write(`
             <!DOCTYPE html>
             <html>
@@ -431,7 +486,7 @@
 
                 <style>
                     @page {
-                        size: A4 landscape;
+                        size: A4 portrait;
                         margin: 12mm;
                     }
 
@@ -441,6 +496,7 @@
                         background: #fff;
                     }
 
+                    /* Judul laporan */
                     .print-header {
                         text-align: center;
                         margin-bottom: 20px;
@@ -448,18 +504,30 @@
 
                     .print-header h2 {
                         font-size: 18px;
+                        font-weight: bold;
                         margin-bottom: 5px;
                     }
 
                     .print-header h3 {
                         font-size: 15px;
+                        font-weight: bold;
                         margin-bottom: 8px;
                     }
 
                     .print-header p {
                         font-size: 12px;
+                        margin-bottom: 0;
                     }
 
+                    /* Keterangan pencetak */
+                    .print-info {
+                        text-align: left;
+                        font-size: 10px;
+                        line-height: 1.6;
+                        margin-bottom: 15px;
+                    }
+
+                    /* Tabel transaksi */
                     .print-table {
                         width: 100%;
                         border-collapse: collapse;
@@ -470,11 +538,15 @@
                     .print-table td {
                         border: 1px solid #333;
                         padding: 7px;
+                        text-align: left;
                     }
 
                     .print-table th {
-                        background: #e8e8e8;
+                        background: #e8e8e8 !important;
+                        font-weight: bold;
                         text-align: center;
+                        -webkit-print-color-adjust: exact;
+                        print-color-adjust: exact;
                     }
 
                     .print-table td:first-child {
@@ -482,8 +554,38 @@
                     }
 
                     .print-table tr {
-                        break-inside: avoid;
                         page-break-inside: avoid;
+                        break-inside: avoid;
+                    }
+
+                    /* Tanda tangan pemilik */
+                    .print-footer {
+                        width: 100%;
+                        margin-top: 35px;
+                        display: flex;
+                        justify-content: flex-end;
+                    }
+
+                    .print-signature {
+                        width: 250px;
+                        text-align: center;
+                        font-size: 11px;
+                    }
+
+                    .print-signature p {
+                        margin-bottom: 5px;
+                    }
+
+                    .signature-title {
+                        margin-top: 15px;
+                    }
+
+                    .signature-space {
+                        height: 100px;
+                    }
+
+                    .signature-name {
+                        font-weight: bold;
                     }
                 </style>
             </head>
@@ -496,7 +598,7 @@
 
         jendelaCetak.document.close();
 
-        // Menunggu dokumen siap sebelum membuka pratinjau.
+        // Menunggu dokumen selesai dimuat sebelum mencetak.
         jendelaCetak.onload = function () {
             jendelaCetak.focus();
             jendelaCetak.print();
