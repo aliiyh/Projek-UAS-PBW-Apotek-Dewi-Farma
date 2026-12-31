@@ -11,8 +11,6 @@ return new class extends Migration
         Schema::create('pemasok', function (Blueprint $table) {
             $table->id('id_pemasok');
             $table->string('nama_pemasok', 150);
-            $table->string('no_telepon', 20)->nullable();
-            $table->text('alamat')->nullable();
             $table->timestamps();
         });
     }
