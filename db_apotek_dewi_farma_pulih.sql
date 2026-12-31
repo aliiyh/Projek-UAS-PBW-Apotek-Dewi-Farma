@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 30 Des 2026 pada 09.18
--- Versi server: 10.4.32-MariaDB
--- Versi PHP: 8.2.12
+-- Generation Time: Dec 26, 2026 at 04:44 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,7 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `batch_produk`
+-- Table structure for table `batch_produk`
 --
 
 CREATE TABLE `batch_produk` (
@@ -41,7 +41,7 @@ CREATE TABLE `batch_produk` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `batch_produk`
+-- Dumping data for table `batch_produk`
 --
 
 INSERT INTO `batch_produk` (`id_batch_produk`, `id_produk`, `id_pemasok`, `jumlah_awal`, `stok_tersedia`, `tanggal_masuk`, `tanggal_exp`, `keterangan`, `created_at`, `updated_at`) VALUES
@@ -68,7 +68,7 @@ INSERT INTO `batch_produk` (`id_batch_produk`, `id_produk`, `id_pemasok`, `jumla
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `detail_penjualan`
+-- Table structure for table `detail_penjualan`
 --
 
 CREATE TABLE `detail_penjualan` (
@@ -84,7 +84,7 @@ CREATE TABLE `detail_penjualan` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `detail_penjualan`
+-- Dumping data for table `detail_penjualan`
 --
 
 INSERT INTO `detail_penjualan` (`id_detail_penjualan`, `id_penjualan`, `id_produk`, `id_batch_produk`, `jumlah`, `harga_jual`, `subtotal`, `created_at`, `updated_at`) VALUES
@@ -112,7 +112,7 @@ INSERT INTO `detail_penjualan` (`id_detail_penjualan`, `id_penjualan`, `id_produ
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `failed_jobs`
+-- Table structure for table `failed_jobs`
 --
 
 CREATE TABLE `failed_jobs` (
@@ -128,7 +128,7 @@ CREATE TABLE `failed_jobs` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `kategori`
+-- Table structure for table `kategori`
 --
 
 CREATE TABLE `kategori` (
@@ -139,7 +139,7 @@ CREATE TABLE `kategori` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `kategori`
+-- Dumping data for table `kategori`
 --
 
 INSERT INTO `kategori` (`id_kategori`, `nama_kategori`, `created_at`, `updated_at`) VALUES
@@ -151,7 +151,7 @@ INSERT INTO `kategori` (`id_kategori`, `nama_kategori`, `created_at`, `updated_a
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `migrations`
+-- Table structure for table `migrations`
 --
 
 CREATE TABLE `migrations` (
@@ -161,7 +161,7 @@ CREATE TABLE `migrations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `migrations`
+-- Dumping data for table `migrations`
 --
 
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
@@ -180,13 +180,12 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (14, '2026_12_11_000001_normalize_user_roles', 4),
 (15, '2026_12_20_133913_create_pengaturan_arsip_table', 5),
 (16, '2026_12_24_150101_create_pemasoks_table', 6),
-(17, '2026_12_24_150143_add_id_pemasok_to_batch_produk_table', 6),
-(18, '2026_12_28_111930_drop_no_telepon_and_alamat_from_pemasok_table', 7);
+(17, '2026_12_24_150143_add_id_pemasok_to_batch_produk_table', 6);
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `password_reset_tokens`
+-- Table structure for table `password_reset_tokens`
 --
 
 CREATE TABLE `password_reset_tokens` (
@@ -198,30 +197,32 @@ CREATE TABLE `password_reset_tokens` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `pemasok`
+-- Table structure for table `pemasok`
 --
 
 CREATE TABLE `pemasok` (
   `id_pemasok` bigint(20) UNSIGNED NOT NULL,
   `nama_pemasok` varchar(150) NOT NULL,
+  `no_telepon` varchar(20) DEFAULT NULL,
+  `alamat` text DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `pemasok`
+-- Dumping data for table `pemasok`
 --
 
-INSERT INTO `pemasok` (`id_pemasok`, `nama_pemasok`, `created_at`, `updated_at`) VALUES
-(1, 'PT. Obat Jaya', '2026-12-24 08:33:41', '2026-12-24 08:33:41'),
-(2, 'PT. Sumber Sehat', '2026-12-24 21:47:43', '2026-12-24 21:47:43'),
-(3, 'PT. Pikar', '2026-12-24 22:55:52', '2026-12-24 22:55:52'),
-(4, 'PT. Sehat Sentosa', '2026-12-24 22:56:05', '2026-12-24 22:56:05');
+INSERT INTO `pemasok` (`id_pemasok`, `nama_pemasok`, `no_telepon`, `alamat`, `created_at`, `updated_at`) VALUES
+(1, 'PT. Obat Jaya', '0812341234', 'Cipaku city', '2026-12-24 08:33:41', '2026-12-24 08:33:41'),
+(2, 'PT. Sumber Sehat', NULL, NULL, '2026-12-24 21:47:43', '2026-12-24 21:47:43'),
+(3, 'PT. Pikar', NULL, NULL, '2026-12-24 22:55:52', '2026-12-24 22:55:52'),
+(4, 'PT. Sehat Sentosa', NULL, NULL, '2026-12-24 22:56:05', '2026-12-24 22:56:05');
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `pengaturan_arsip`
+-- Table structure for table `pengaturan_arsip`
 --
 
 CREATE TABLE `pengaturan_arsip` (
@@ -232,7 +233,7 @@ CREATE TABLE `pengaturan_arsip` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `pengaturan_arsip`
+-- Dumping data for table `pengaturan_arsip`
 --
 
 INSERT INTO `pengaturan_arsip` (`id`, `periode_bulan`, `created_at`, `updated_at`) VALUES
@@ -241,7 +242,7 @@ INSERT INTO `pengaturan_arsip` (`id`, `periode_bulan`, `created_at`, `updated_at
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `penjualan`
+-- Table structure for table `penjualan`
 --
 
 CREATE TABLE `penjualan` (
@@ -256,7 +257,7 @@ CREATE TABLE `penjualan` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `penjualan`
+-- Dumping data for table `penjualan`
 --
 
 INSERT INTO `penjualan` (`id_penjualan`, `id_user`, `nomor_transaksi`, `tanggal_transaksi`, `total_pembayaran`, `metode_pembayaran`, `created_at`, `updated_at`) VALUES
@@ -276,7 +277,7 @@ INSERT INTO `penjualan` (`id_penjualan`, `id_user`, `nomor_transaksi`, `tanggal_
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `personal_access_tokens`
+-- Table structure for table `personal_access_tokens`
 --
 
 CREATE TABLE `personal_access_tokens` (
@@ -295,7 +296,7 @@ CREATE TABLE `personal_access_tokens` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `produk`
+-- Table structure for table `produk`
 --
 
 CREATE TABLE `produk` (
@@ -311,7 +312,7 @@ CREATE TABLE `produk` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `produk`
+-- Dumping data for table `produk`
 --
 
 INSERT INTO `produk` (`id_produk`, `id_kategori`, `kode_produk`, `nama_produk`, `satuan`, `harga_jual`, `stok`, `created_at`, `updated_at`) VALUES
@@ -331,7 +332,7 @@ INSERT INTO `produk` (`id_produk`, `id_kategori`, `kode_produk`, `nama_produk`, 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `riwayat_stok`
+-- Table structure for table `riwayat_stok`
 --
 
 CREATE TABLE `riwayat_stok` (
@@ -351,7 +352,7 @@ CREATE TABLE `riwayat_stok` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `riwayat_stok`
+-- Dumping data for table `riwayat_stok`
 --
 
 INSERT INTO `riwayat_stok` (`id_riwayat_stok`, `id_produk`, `id_batch_produk`, `id_user`, `tanggal`, `jenis_transaksi`, `jumlah_masuk`, `jumlah_keluar`, `stok_sebelum`, `stok_sesudah`, `keterangan`, `created_at`, `updated_at`) VALUES
@@ -403,7 +404,7 @@ INSERT INTO `riwayat_stok` (`id_riwayat_stok`, `id_produk`, `id_batch_produk`, `
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `users`
+-- Table structure for table `users`
 --
 
 CREATE TABLE `users` (
@@ -417,7 +418,7 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data untuk tabel `users`
+-- Dumping data for table `users`
 --
 
 INSERT INTO `users` (`id_user`, `username`, `email`, `password`, `role`, `created_at`, `updated_at`) VALUES
@@ -430,7 +431,7 @@ INSERT INTO `users` (`id_user`, `username`, `email`, `password`, `role`, `create
 --
 
 --
--- Indeks untuk tabel `batch_produk`
+-- Indexes for table `batch_produk`
 --
 ALTER TABLE `batch_produk`
   ADD PRIMARY KEY (`id_batch_produk`),
@@ -438,7 +439,7 @@ ALTER TABLE `batch_produk`
   ADD KEY `batch_produk_id_pemasok_foreign` (`id_pemasok`);
 
 --
--- Indeks untuk tabel `detail_penjualan`
+-- Indexes for table `detail_penjualan`
 --
 ALTER TABLE `detail_penjualan`
   ADD PRIMARY KEY (`id_detail_penjualan`),
@@ -447,44 +448,44 @@ ALTER TABLE `detail_penjualan`
   ADD KEY `detail_penjualan_id_batch_produk_foreign` (`id_batch_produk`);
 
 --
--- Indeks untuk tabel `failed_jobs`
+-- Indexes for table `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
 
 --
--- Indeks untuk tabel `kategori`
+-- Indexes for table `kategori`
 --
 ALTER TABLE `kategori`
   ADD PRIMARY KEY (`id_kategori`);
 
 --
--- Indeks untuk tabel `migrations`
+-- Indexes for table `migrations`
 --
 ALTER TABLE `migrations`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `password_reset_tokens`
+-- Indexes for table `password_reset_tokens`
 --
 ALTER TABLE `password_reset_tokens`
   ADD PRIMARY KEY (`email`);
 
 --
--- Indeks untuk tabel `pemasok`
+-- Indexes for table `pemasok`
 --
 ALTER TABLE `pemasok`
   ADD PRIMARY KEY (`id_pemasok`);
 
 --
--- Indeks untuk tabel `pengaturan_arsip`
+-- Indexes for table `pengaturan_arsip`
 --
 ALTER TABLE `pengaturan_arsip`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `penjualan`
+-- Indexes for table `penjualan`
 --
 ALTER TABLE `penjualan`
   ADD PRIMARY KEY (`id_penjualan`),
@@ -492,7 +493,7 @@ ALTER TABLE `penjualan`
   ADD KEY `penjualan_id_user_foreign` (`id_user`);
 
 --
--- Indeks untuk tabel `personal_access_tokens`
+-- Indexes for table `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
   ADD PRIMARY KEY (`id`),
@@ -500,7 +501,7 @@ ALTER TABLE `personal_access_tokens`
   ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`);
 
 --
--- Indeks untuk tabel `produk`
+-- Indexes for table `produk`
 --
 ALTER TABLE `produk`
   ADD PRIMARY KEY (`id_produk`),
@@ -508,7 +509,7 @@ ALTER TABLE `produk`
   ADD KEY `produk_id_kategori_foreign` (`id_kategori`);
 
 --
--- Indeks untuk tabel `riwayat_stok`
+-- Indexes for table `riwayat_stok`
 --
 ALTER TABLE `riwayat_stok`
   ADD PRIMARY KEY (`id_riwayat_stok`),
@@ -517,7 +518,7 @@ ALTER TABLE `riwayat_stok`
   ADD KEY `riwayat_stok_id_user_foreign` (`id_user`);
 
 --
--- Indeks untuk tabel `users`
+-- Indexes for table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id_user`),
@@ -525,94 +526,94 @@ ALTER TABLE `users`
   ADD UNIQUE KEY `users_email_unique` (`email`);
 
 --
--- AUTO_INCREMENT untuk tabel yang dibuang
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT untuk tabel `batch_produk`
+-- AUTO_INCREMENT for table `batch_produk`
 --
 ALTER TABLE `batch_produk`
   MODIFY `id_batch_produk` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
--- AUTO_INCREMENT untuk tabel `detail_penjualan`
+-- AUTO_INCREMENT for table `detail_penjualan`
 --
 ALTER TABLE `detail_penjualan`
   MODIFY `id_detail_penjualan` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
--- AUTO_INCREMENT untuk tabel `failed_jobs`
+-- AUTO_INCREMENT for table `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `kategori`
+-- AUTO_INCREMENT for table `kategori`
 --
 ALTER TABLE `kategori`
   MODIFY `id_kategori` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT untuk tabel `migrations`
+-- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
--- AUTO_INCREMENT untuk tabel `pemasok`
+-- AUTO_INCREMENT for table `pemasok`
 --
 ALTER TABLE `pemasok`
   MODIFY `id_pemasok` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT untuk tabel `pengaturan_arsip`
+-- AUTO_INCREMENT for table `pengaturan_arsip`
 --
 ALTER TABLE `pengaturan_arsip`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT untuk tabel `penjualan`
+-- AUTO_INCREMENT for table `penjualan`
 --
 ALTER TABLE `penjualan`
   MODIFY `id_penjualan` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT untuk tabel `personal_access_tokens`
+-- AUTO_INCREMENT for table `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `produk`
+-- AUTO_INCREMENT for table `produk`
 --
 ALTER TABLE `produk`
   MODIFY `id_produk` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
--- AUTO_INCREMENT untuk tabel `riwayat_stok`
+-- AUTO_INCREMENT for table `riwayat_stok`
 --
 ALTER TABLE `riwayat_stok`
   MODIFY `id_riwayat_stok` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
 
 --
--- AUTO_INCREMENT untuk tabel `users`
+-- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
   MODIFY `id_user` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
+-- Constraints for dumped tables
 --
 
 --
--- Ketidakleluasaan untuk tabel `batch_produk`
+-- Constraints for table `batch_produk`
 --
 ALTER TABLE `batch_produk`
   ADD CONSTRAINT `batch_produk_id_pemasok_foreign` FOREIGN KEY (`id_pemasok`) REFERENCES `pemasok` (`id_pemasok`) ON DELETE SET NULL,
   ADD CONSTRAINT `batch_produk_id_produk_foreign` FOREIGN KEY (`id_produk`) REFERENCES `produk` (`id_produk`);
 
 --
--- Ketidakleluasaan untuk tabel `detail_penjualan`
+-- Constraints for table `detail_penjualan`
 --
 ALTER TABLE `detail_penjualan`
   ADD CONSTRAINT `detail_penjualan_id_batch_produk_foreign` FOREIGN KEY (`id_batch_produk`) REFERENCES `batch_produk` (`id_batch_produk`) ON DELETE SET NULL,
@@ -620,19 +621,19 @@ ALTER TABLE `detail_penjualan`
   ADD CONSTRAINT `detail_penjualan_id_produk_foreign` FOREIGN KEY (`id_produk`) REFERENCES `produk` (`id_produk`);
 
 --
--- Ketidakleluasaan untuk tabel `penjualan`
+-- Constraints for table `penjualan`
 --
 ALTER TABLE `penjualan`
   ADD CONSTRAINT `penjualan_id_user_foreign` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`);
 
 --
--- Ketidakleluasaan untuk tabel `produk`
+-- Constraints for table `produk`
 --
 ALTER TABLE `produk`
   ADD CONSTRAINT `produk_id_kategori_foreign` FOREIGN KEY (`id_kategori`) REFERENCES `kategori` (`id_kategori`);
 
 --
--- Ketidakleluasaan untuk tabel `riwayat_stok`
+-- Constraints for table `riwayat_stok`
 --
 ALTER TABLE `riwayat_stok`
   ADD CONSTRAINT `riwayat_stok_id_batch_produk_foreign` FOREIGN KEY (`id_batch_produk`) REFERENCES `batch_produk` (`id_batch_produk`) ON DELETE SET NULL,
